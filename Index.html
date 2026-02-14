@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>valentine sayang · from ito</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #ffd0dd 0%, #ffb6c1 70%);
+            font-family: 'Segoe UI', 'Brush Script MT', cursive, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+            padding: 0.5rem;
+            touch-action: pan-y pinch-zoom;
+        }
+
+        /* soft heart overlay */
+        body::before {
+            content: "❤️";
+            position: absolute;
+            font-size: 40vw;
+            opacity: 0.08;
+            color: #ff4d6d;
+            transform: rotate(-5deg);
+            bottom: 0;
+            right: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* main card */
+        .valentine-card {
+            background: rgba(255, 240, 245, 0.75);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border-radius: 40px 40px 30px 30px;
+            box-shadow: 0 15px 30px rgba(199, 21, 88, 0.25),
+                        0 0 0 3px #fff9 inset,
+                        0 0 0 6px #ffb3c6 inset;
+            max-width: 500px;
+            width: 100%;
+            padding: 2rem 1.2rem 3rem;
+            text-align: center;
+            border: 2px solid #ff99aa;
+            position: relative;
+            z-index: 10;
+            margin: 0.5rem;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 11vw, 4rem);
+            font-weight: 700;
+            color: #b3405a;
+            text-shadow: 2px 2px 0 #fff3f3, 4px 4px 0 rgba(255, 120, 160, 0.3);
+            letter-spacing: 1px;
+            margin-bottom: 0.2rem;
+            font-family: 'Brush Script MT', cursive, 'Segoe UI', sans-serif;
+            line-height: 1.1;
+            word-break: break-word;
+        }
+
+        .sub {
+            font-size: clamp(1.2rem, 5vw, 1.8rem);
+            color: #b3405a;
+            background: #ffeef2d0;
+            display: inline-block;
+            padding: 0.3rem 1.5rem;
+            border-radius: 60px;
+            backdrop-filter: blur(2px);
+            margin-bottom: 1.5rem;
+            border: 1px dashed #ff9eb5;
+            box-shadow: 0 4px 8px #ffc4d1;
+            font-style: italic;
+        }
+
+        /* flower decorations */
+        .flower-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: clamp(2rem, 8vw, 4rem);
+            opacity: 0.45;
+            filter: drop-shadow(0 6px 6px #ffa5b9);
+            animation: floatFlower 8s infinite ease-in-out;
+        }
+
+        .flower1 { top: 2%; left: 2%; font-size: 3.5rem; animation-delay: 0s; }
+        .flower2 { bottom: 5%; right: 0%; font-size: 4rem; animation-delay: 1.2s; }
+        .flower3 { top: 15%; right: 1%; font-size: 2.8rem; animation-delay: 2.4s; }
+        .flower4 { bottom: 20%; left: 0%; font-size: 3.8rem; animation-delay: 0.7s; }
+        .flower5 { top: 50%; left: 5%; font-size: 2.5rem; animation-delay: 1.8s; }
+        .flower6 { bottom: 2%; left: 15%; font-size: 3rem; animation-delay: 2.9s; }
+
+        @keyframes floatFlower {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(6deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .sparkle {
+            position: absolute;
+            color: #ffd9e2;
+            font-size: 1.8rem;
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 0;
+            animation: sparkleTwinkle 3s infinite alternate;
+        }
+
+        @keyframes sparkleTwinkle {
+            0% { opacity: 0.2; transform: scale(0.9); }
+            100% { opacity: 0.8; transform: scale(1.2); }
+        }
+
+        /* BUTTON CONTAINER */
+        .button-couple {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0 0.8rem;
+            position: relative;
+            min-height: 140px;
+            z-index: 30;
+            width: 100%;
+            touch-action: pan-y;
+        }
+
+        /* base button */
+        .btn {
+            font-size: clamp(1.6rem, 6vw, 2.2rem);
+            font-weight: bold;
+            padding: 0.9rem 1.8rem;
+            border: none;
+            border-radius: 50px;
+            background: #ffb3c6;
+            color: #69032b;
+            box-shadow: 0 8px 0 #a13b55, 0 6px 14px #ff6f91;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            letter-spacing: 1px;
+            border: 2px solid #fff9;
+            font-family: 'Segoe UI', cursive, sans-serif;
+            min-width: 140px;
+            position: relative;
+            z-index: 40;
+            -webkit-touch-callout: none;
+        }
+
+        .btn-yes {
+            background: #ff8eae;
+            box-shadow: 0 8px 0 #b84c6a, 0 6px 14px #ff4d6d;
+        }
+
+        /* movable NO button */
+        .btn-no {
+            background: #f5a3b9;
+            box-shadow: 0 8px 0 #a1425e, 0 6px 14px #d96b8b;
+            cursor: default;
+            transition: left 0.08s ease, top 0.08s ease, transform 0.2s;
+            position: absolute;
+            left: 55%;
+            top: 10px;
+            margin: 0;
+            transform: rotate(0.5deg);
+            pointer-events: auto;
+            -webkit-tap-highlight-color: rgba(255, 255, 255, 0);
+        }
+
+        .btn-no:hover {
+            transform: scale(1.02) rotate(0.5deg);
+            background: #ffbaca;
+            box-shadow: 0 8px 0 #b14f6b, 0 8px 20px #ff88aa;
+        }
+
+        .btn-yes:active {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #7f334b, 0 6px 14px #ff4d6d;
+        }
+
+        /* secret message */
+        .secret-message {
+            font-size: clamp(1.8rem, 7vw, 2.5rem);
+            color: #a53352;
+            background: #fff0f3dd;
+            border-radius: 50px;
+            padding: 0.8rem 1.5rem;
+            margin-top: 2rem;
+            border: 3px solid white;
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            transition: 0.4s;
+            pointer-events: none;
+            font-weight: 600;
+            box-shadow: 0 4px 14px hotpink;
+            display: inline-block;
+        }
+
+        .secret-message.show {
+            opacity: 1;
+            animation: heartBeat 0.8s;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(0.8); }
+            40% { transform: scale(1.1); }
+        }
+
+        .foot-note {
+            color: #a03b55;
+            margin-top: 1.2rem;
+            font-size: clamp(0.9rem, 3.5vw, 1.2rem);
+            text-shadow: 0 1px 2px white;
+            opacity: 0.9;
+            padding: 0 0.5rem;
+        }
+
+        /* small screens */
+        @media (max-width: 400px) {
+            .valentine-card {
+                padding: 1.5rem 0.8rem 2.5rem;
+            }
+            .btn {
+                min-width: 120px;
+                padding: 0.8rem 1rem;
+            }
+            .button-couple {
+                gap: 1rem;
+                min-height: 130px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- floating flowers -->
+    <div class="flower-bg">
+        <div class="flower flower1">🌸</div>
+        <div class="flower flower2">🌼</div>
+        <div class="flower flower3">🌺</div>
+        <div class="flower flower4">🌷</div>
+        <div class="flower flower5">🌹</div>
+        <div class="flower flower6">🌻</div>
+        <div class="sparkle" style="top: 10%; left: 85%;">✨</div>
+        <div class="sparkle" style="bottom: 25%; left: 8%;">💖</div>
+        <div class="sparkle" style="top: 70%; right: 10%;">🌸</div>
+    </div>
+
+    <main class="valentine-card">
+        <!-- UPDATED TEXT: "be my valentine sayang?" -->
+        <h1>be my valentine sayang? 💕</h1>
+        <!-- UPDATED TEXT: "from itooo" -->
+        <div class="sub">💘 from itooo 💘</div>
+
+        <!-- button container -->
+        <div class="button-couple" id="buttonCouple">
+            <!-- YES button -->
+            <button class="btn btn-yes" id="yesBtn">YES! 💖</button>
+
+            <!-- NO button (movable, unclickable) -->
+            <button class="btn btn-no" id="noBtn">No 💔</button>
+        </div>
+
+        <!-- love message appears when YES clicked -->
+        <div id="loveMessage" class="secret-message">💗 i love you sayang! 💗</div>
+        <div class="foot-note">(the "No" button lari dari jari kamu 💨)</div>
+    </main>
+
+    <script>
+        (function() {
+            // ---- mobile-friendly moving NO button ----
+            const noBtn = document.getElementById('noBtn');
+            const container = document.getElementById('buttonCouple');
+            const yesBtn = document.getElementById('yesBtn');
+            const loveMsg = document.getElementById('loveMessage');
+
+            // set positioning
+            container.style.position = 'relative';
+            noBtn.style.position = 'absolute';
+
+            // helper to keep button inside container
+            function clampPosition(left, top, width, height) {
+                const containerRect = container.getBoundingClientRect();
+                const minX = 5;
+                const maxX = containerRect.width - width - 5;
+                const minY = 5;
+                const maxY = containerRect.height - height - 5;
+                return {
+                    left: Math.min(maxX, Math.max(minX, left)),
+                    top: Math.min(maxY, Math.max(minY, top))
+                };
+            }
+
+            // set initial position
+            function setInitialNoPosition() {
+                const rect = container.getBoundingClientRect();
+                const btnW = noBtn.offsetWidth;
+                const btnH = noBtn.offsetHeight;
+                let leftPos = Math.min(rect.width * 0.6, rect.width - btnW - 15);
+                let topPos = Math.min(25, rect.height - btnH - 15);
+                const clamped = clampPosition(leftPos, topPos, btnW, btnH);
+                noBtn.style.left = clamped.left + 'px';
+                noBtn.style.top = clamped.top + 'px';
+            }
+
+            window.addEventListener('load', setInitialNoPosition);
+            window.addEventListener('resize', setInitialNoPosition);
+            window.addEventListener('orientationchange', function() {
+                setTimeout(setInitialNoPosition, 50);
+            });
+
+            // core movement function (works for mouse and touch)
+            function moveAwayFromPointer(clientX, clientY) {
+                const containerRect = container.getBoundingClientRect();
+                const btnRect = noBtn.getBoundingClientRect();
+
+                const pointerX = clientX - containerRect.left;
+                const pointerY = clientY - containerRect.top;
+
+                const btnCenterX = btnRect.left - containerRect.left + btnRect.width / 2;
+                const btnCenterY = btnRect.top - containerRect.top + btnRect.height / 2;
+
+                const deltaX = pointerX - btnCenterX;
+                const deltaY = pointerY - btnCenterY;
+                const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+
+                const DANGER = 130; // px
+
+                if (distance < DANGER) {
+                    let angle = Math.atan2(deltaY, deltaX);
+                    const MOVE_FORCE = 150;
+
+                    let newLeft = btnCenterX - btnRect.width / 2 - Math.cos(angle) * MOVE_FORCE;
+                    let newTop = btnCenterY - btnRect.height / 2 - Math.sin(angle) * MOVE_FORCE;
+
+                    const clamped = clampPosition(newLeft, newTop, btnRect.width, btnRect.height);
+                    noBtn.style.left = clamped.left + 'px';
+                    noBtn.style.top = clamped.top + 'px';
+                }
+
+                // emergency teleport if very close
+                if (distance < 40) {
+                    const rect = container.getBoundingClientRect();
+                    const randX = Math.random() * (rect.width - btnRect.width - 10) + 5;
+                    const randY = Math.random() * (rect.height - btnRect.height - 10) + 5;
+                    const clamped = clampPosition(randX, randY, btnRect.width, btnRect.height);
+                    noBtn.style.left = clamped.left + 'px';
+                    noBtn.style.top = clamped.top + 'px';
+                }
+            }
+
+            // ---- mouse events ----
+            container.addEventListener('mousemove', function(e) {
+                moveAwayFromPointer(e.clientX, e.clientY);
+            });
+
+            // ---- touch events (mobile) ----
+            container.addEventListener('touchmove', function(e) {
+                e.preventDefault();
+                const touch = e.touches[0];
+                if (touch) moveAwayFromPointer(touch.clientX, touch.clientY);
+            }, { passive: false });
+
+            container.addEventListener('touchstart', function(e) {
+                const touch = e.touches[0];
+                if (touch) moveAwayFromPointer(touch.clientX, touch.clientY);
+            }, { passive: false });
+
+            noBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                const touch = e.touches[0];
+                if (touch) moveAwayFromPointer(touch.clientX, touch.clientY);
+            }, { passive: false });
+
+            // completely block any click/tap on No button
+            noBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                // teleport randomly
+                const rect = container.getBoundingClientRect();
+                const btnRect = noBtn.getBoundingClientRect();
+                const randX = Math.random() * (rect.width - btnRect.width - 10) + 5;
+                const randY = Math.random() * (rect.height - btnRect.height - 10) + 5;
+                const clamped = clampPosition(randX, randY, btnRect.width, btnRect.height);
+                noBtn.style.left = clamped.left + 'px';
+                noBtn.style.top = clamped.top + 'px';
+                return false;
+            });
+
+            noBtn.addEventListener('touchend', (e) => e.preventDefault());
+            noBtn.addEventListener('touchcancel', (e) => e.preventDefault());
+            noBtn.addEventListener('pointerdown', (e) => e.preventDefault());
+
+            // YES button shows love message
+            yesBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                loveMsg.classList.add('show');
+
+                // celebrate: push No button to far corner
+                const containerRect = container.getBoundingClientRect();
+                const btnRect = noBtn.getBoundingClientRect();
+                const farLeft = containerRect.width - btnRect.width - 15;
+                const farTop = containerRect.height - btnRect.height - 15;
+                const clamped = clampPosition(farLeft, farTop, btnRect.width, btnRect.height);
+                noBtn.style.left = clamped.left + 'px';
+                noBtn.style.top = clamped.top + 'px';
+            });
+
+            // extra safety for reflow
+            setTimeout(setInitialNoPosition, 100);
+        })();
+    </script>
+    <!-- prevent pull-to-refresh near buttons -->
+    <script>
+        document.body.addEventListener('touchmove', function(e) {
+            if (e.target.closest('.button-couple')) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+    </script>
+</body>
+</html>
